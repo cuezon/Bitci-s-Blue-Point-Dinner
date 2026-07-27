@@ -280,6 +280,7 @@ h2{
 .menu-nav a:hover{
   background:#011A58;
   color:white;
+  transform:translateY(-1px);
 }
 
 .menu-nav img{
@@ -296,14 +297,22 @@ h2{
 
 /* CARD STYLES */
 .card{
+  position:relative;
   background:white;
   border-radius:16px;
-  padding:15px;
+  padding:15px 15px 74px;
   text-align:center;
   box-shadow:0 4px 12px rgba(0,0,0,.08);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
+  border:1px solid rgba(1,26,88,.08);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 24px rgba(1,26,88,.12);
 }
 
 .card img{
@@ -328,6 +337,14 @@ h2{
   margin:8px 0;
 }
 
+.desicription{
+  color:#5a5a5a;
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:12px;
+  min-height:72px;
+}
+
 .card button{
   width:100%;
   padding:10px;
@@ -344,6 +361,41 @@ h2{
 }
 
 .card button:hover{
+  background:#F4B400;
+  color:#011A58;
+}
+
+/* =========================
+   EXPANDABLE CARD DETAILS
+========================= */
+
+.card-details{
+  position:absolute;
+  left:15px;
+  right:15px;
+  bottom:56px;
+  padding:10px 12px;
+  border:1px solid rgba(1,26,88,.08);
+  border-radius:12px;
+  background:white;
+  box-shadow:0 8px 18px rgba(1,26,88,.08);
+  color:#5a5a5a;
+  font-size:14px;
+  line-height:1.6;
+  opacity:0;
+  max-height:0;
+  overflow:hidden;
+  pointer-events:none;
+  transition:opacity .2s ease, max-height .25s ease;
+}
+
+.card.is-expanded .card-details{
+  opacity:1;
+  max-height:140px;
+  pointer-events:auto;
+}
+
+.card.is-expanded .view-btn{
   background:#F4B400;
   color:#011A58;
 }
