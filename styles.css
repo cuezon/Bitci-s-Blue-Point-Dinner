@@ -289,6 +289,26 @@ h2{
   object-fit:contain;
 }
 
+.menu-layout{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 320px;
+  gap:18px;
+  align-items:start;
+}
+
+.drinks-column{
+  display:grid;
+  gap:18px;
+}
+
+.drinks-column h3{
+  margin:0;
+  color:#011A58;
+  font-family:'Alfa Slab One', serif;
+  font-size:20px;
+  text-align:center;
+}
+
 .menu-grid{
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
@@ -417,8 +437,16 @@ h2{
     margin-top:16px;
   }
 
+  .menu-layout{
+    grid-template-columns:1fr;
+  }
+
   .menu-grid{
     grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+
+  .drinks-column{
+    width:100%;
   }
 
   .info-row{
